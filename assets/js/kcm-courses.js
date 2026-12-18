@@ -74,13 +74,14 @@
       for (const { key, name, point, detail } of pins) {
         if (key === 'L' && !full) continue;
         const pinClass = { S: 'start', L: 'lap', F: 'finish', T: 'turn' }[key];
-        const offset = { S: -30, L: 5, F: 40, T: 0 }[key];
-        if (key !== 'T') {
+        const offset = { S: -37, L: 29, F: 0, T: 0 }[key];
+        const offsetFromRoad = key === 'S' || key === 'L';
+        if (offsetFromRoad) {
           L.circleMarker(point, { radius: 3, fillColor: '#001b33', fillOpacity: 1, color: '#fff',
             weight: 1, interactive: false }).addTo(markers);
         }
         const icon = L.divIcon({ className: '', iconSize: [30, 30],
-          iconAnchor: [key === 'T' ? 15 : -14, 15 - offset],
+          iconAnchor: [offsetFromRoad ? -14 : 15, 15 - offset],
           popupAnchor: [0, -16],
           html: '<span class="course-pin course-key-' + pinClass + '" aria-hidden="true">' + key + '</span>' });
         const content = document.createElement('p');
