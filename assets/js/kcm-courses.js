@@ -25,11 +25,10 @@
       if (!tileAvailable) status.textContent = 'Background map unavailable. The route overlay and downloads are available.';
     });
 
-    segments.forEach(({ name, review, points }) => {
+    segments.forEach(({ name, points }) => {
       L.polyline(points, { color: '#fff', weight: 9, interactive: false }).addTo(route);
-      L.polyline(points, { color: review ? '#9b263f' : '#001b33', weight: 5,
-        dashArray: review ? '7 7' : null, bubblingMouseEvents: false })
-        .bindTooltip(review ? name + ' · alignment to confirm' : name).addTo(route);
+      L.polyline(points, { color: '#001b33', weight: 5, bubblingMouseEvents: false })
+        .bindTooltip(name).addTo(route);
     });
 
     const arrows = L.layerGroup().addTo(map);
@@ -88,7 +87,7 @@
         const title = document.createElement('strong');
         title.textContent = name;
         content.append(title, document.createElement('br'), detail);
-        const marker = L.marker(point, { icon, title }).bindPopup(content).addTo(markers);
+        const marker = L.marker(point, { icon, title: name }).bindPopup(content).addTo(markers);
         marker.getElement().setAttribute('aria-label', name);
       }
     }
